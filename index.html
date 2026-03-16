@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>RECKLESS: MAI TANAKA — Ryuzaki Academy</title>
+  <meta name="description" content="A dark academia mystery thriller set in the gilded halls of Ryuzaki Academy." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,900;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Cinzel:wght@400;600;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ════════════════════════════════════════
+       CSS VARIABLES
+    ════════════════════════════════════════ */
+    :root {
+      --black:       #0a0705;
+      --near-black:  #110d0a;
+      --burgundy:    #6b1a1a;
+      --burgundy-mid:#8b2e2e;
+      --burgundy-lt: #b04040;
+      --forest:      #1c3a24;
+      --forest-mid:  #2a5235;
+      --gold:        #c9a84c;
+      --gold-lt:     #e0c070;
+      --gold-pale:   #f5e6b8;
+      --parchment:   #f7ead8;
+      --parchment-dk:#e8d5b5;
+      --ink:         #1a0e0a;
+      --smoke:       #8a7a6a;
+      --ash:         #c4b8a8;
+      --white:       #faf5ef;
+      --serif-display: 'Cinzel', serif;
+      --serif-body:    'EB Garamond', serif;
+      --serif-italic:  'Cormorant Garamond', serif;
+    }
+
+    /* ════════════════════════════════════════
+       RESET
+    ════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--ash);
+      font-family: var(--serif-body);
+      font-size: 18px;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: .03; pointer-events: none; z-index: 9999;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--gold); text-decoration: none; transition: color .3s; }
+    a:hover { color: var(--gold-lt); }
+
+    /* ════════════════════════════════════════
+       TYPOGRAPHY
+    ════════════════════════════════════════ */
+    h1, h2, h3, h4 { font-family: var(--serif-display); letter-spacing: .08em; }
+    .section-label {
+      font-family: var(--serif-display);
+      font-size: .65rem; letter-spacing: .3em;
+      text-transform: uppercase; color: var(--burgundy-lt);
+    }
+    .section-title {
+      font-family: var(--serif-display);
+      font-size: clamp(1.6rem, 4vw, 2.8rem);
+      color: var(--gold); letter-spacing: .1em;
+    }
+    .ornament { color: var(--burgundy-lt); font-size: 1.4rem; line-height: 1; }
+
+    /* ════════════════════════════════════════
+       LAYOUT
+    ════════════════════════════════════════ */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .container--narrow { max-width: 800px; margin: 0 auto; padding: 0 2rem; }
+    .section { padding: 7rem 0; position: relative; }
+    .divider { width: 100%; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); opacity: .35; }
+    .divider--ornament {
+      display: flex; align-items: center; gap: 1.5rem; padding: 2rem 0;
+    }
+    .divider--ornament::before, .divider--ornament::after {
+      content: ''; flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--gold)); opacity: .35;
+    }
+    .divider--ornament::after { background: linear-gradient(to left, transparent, var(--gold)); }
+
+    /* ════════════════════════════════════════
+       ANIMATIONS
+    ════════════════════════════════════════ */
+    @keyframes fadeUp   { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:none; } }
+    @keyframes fadeIn   { from { opacity:0; } to { opacity:1; } }
+    @keyframes shimmer  { 0% { background-position:-200% center; } 100% { background-position:200% center; } }
+    @keyframes flicker  { 0%,100% { opacity:1; } 50% { opacity:.8; } }
+    @keyframes pulseGold{ 0%,100%{ box-shadow:0 0 0 0 rgba(201,168,76,0); } 50%{ box-shadow:0 0 20px 4px rgba(201,168,76,.18); } }
+    @keyframes blink    { 50% { border-color:transparent; } }
+    @keyframes slideDown{ from{ opacity:0; transform:translateY(-12px); } to{ opacity:1; transform:none; } }
+    @keyframes modalIn  { from{ opacity:0; transform:scale(.96); } to{ opacity:1; transform:scale(1); } }
+
+    .fade-up { opacity:0; animation: fadeUp 1s ease forwards; }
+    .d1 { animation-delay:.3s; } .d2 { animation-delay:.6s; }
+    .d3 { animation-delay:.9s; } .d4 { animation-delay:1.2s; }
+
+    .reveal { opacity:0; transform:translateY(25px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.visible { opacity:1; transform:none; }
+
+    /* ════════════════════════════════════════
+       NAVIGATION
+    ════════════════════════════════════════ */
+    .nav {
+      position: fixed; top:0; left:0; right:0; z-index:200;
+      padding: 1.2rem 2rem;
+      display: flex; justify-content:space-between; align-items:center;
+      background: linear-gradient(to bottom, rgba(10,7,5,.95), transparent);
+      transition: background .4s;
+    }
+    .nav.scrolled { background: rgba(10,7,5,.98); border-bottom:1px solid rgba(201,168,76,.15); }
+    .nav__brand { font-family:var(--serif-display); font-size:.75rem; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); }
+    .nav__links { display:flex; gap:2.5rem; list-style:none; }
+    .nav__links a { font-family:var(--serif-display); font-size:.65rem; letter-spacing:.25em; text-transform:uppercase; color:var(--ash); transition:color .3s; }
+    .nav__links a:hover { color:var(--gold); }
+    .nav__hamburger { display:none; background:none; border:1px solid rgba(201,168,76,.3); color:var(--gold); padding:.5rem .7rem; cursor:pointer; font-size:1rem; }
+
+    @media(max-width:768px) {
+      .nav__links { display:none; flex-direction:column; position:fixed; top:0;right:0;bottom:0; width:280px; background:rgba(10,7,5,.98); border-left:1px solid rgba(201,168,76,.15); padding:5rem 2rem 2rem; gap:2rem; z-index:199; }
+      .nav__links.open { display:flex; animation: slideDown .3s ease; }
+      .nav__hamburger { display:block; z-index:300; }
+    }
+
+    /* ════════════════════════════════════════
+       HERO
+    ════════════════════════════════════════ */
+    .hero { min-height:100vh; display:flex; align-items:center; position:relative; overflow:hidden; background:var(--black); }
+    .hero__bg {
+      position:absolute; inset:0;
+      background:
+        radial-gradient(ellipse 60% 80% at 70% 50%, rgba(107,26,26,.18) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 60% at 20% 80%, rgba(28,58,36,.12) 0%, transparent 50%),
+        radial-gradient(ellipse 80% 40% at 50% 0%, rgba(201,168,76,.04) 0%, transparent 50%);
+    }
+    .candle { position:absolute; width:2px; height:2px; border-radius:50%; background:var(--gold-pale); animation:flicker 2s ease-in-out infinite; }
+    .c1{top:15%;left:8%;width:3px;height:3px;animation-delay:0s;}
+    .c2{top:25%;left:92%;animation-delay:.7s;}
+    .c3{top:72%;left:5%;animation-delay:1.3s;}
+    .c4{top:60%;left:95%;width:3px;height:3px;animation-delay:.4s;}
+    .c5{top:40%;left:50%;animation-delay:1.8s;}
+
+    .hero__inner {
+      position:relative; z-index:2;
+      display:grid; grid-template-columns:1fr 320px; gap:5rem; align-items:center;
+      width:100%; max-width:1200px; margin:0 auto; padding:8rem 2rem 4rem;
+    }
+    .hero__eyebrow { font-family:var(--serif-display); 
+      font-size:..10rem; 
+      letter-spacing:.45em; 
+      text-transform:uppercase; 
+      color:var(--burgundy-lt); 
+      margin-bottom:1.5rem; }
+    .hero__title {
+      font-family:var(--serif-display); font-size:clamp(2.8rem,7vw,6rem); font-weight:900;
+      line-height:.95; text-transform:uppercase; letter-spacing:.06em; margin-bottom:.5rem;
+      background: linear-gradient(135deg, var(--gold-lt) 0%, var(--gold) 40%, var(--gold-pale) 60%, var(--gold) 100%);
+      background-size:200% auto; -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+      animation: shimmer 4s linear infinite;
+    }
+    .hero__subtitle { font-family:var(--serif-italic); font-style:italic; font-size:clamp(1rem,2vw,1.3rem); color:var(--smoke); margin-bottom:.5rem; }
+    .hero__author { font-family:var(--serif-display); font-size:.75rem; letter-spacing:.3em; text-transform:uppercase; color:var(--burgundy-lt); margin-bottom:2.5rem; }
+    .hero__tags { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:3rem; }
+    .tag { font-family:var(--serif-display); font-size:.55rem; letter-spacing:.25em; text-transform:uppercase; color:var(--gold); border:1px solid rgba(201,168,76,.3); padding:.3rem .8rem; transition:all .3s; }
+    .tag:hover { background:rgba(201,168,76,.1); }
+    .cta-btn {
+      display:inline-flex; align-items:center; gap:.8rem;
+      font-family:var(--serif-display); font-size:.7rem; letter-spacing:.3em; text-transform:uppercase;
+      color:var(--black); background:linear-gradient(135deg, var(--gold) 0%, var(--gold-lt) 100%);
+      padding:1rem 2.5rem; border:none; cursor:pointer; transition:all .3s;
+      animation: pulseGold 3s ease-in-out infinite; text-decoration:none;
+    }
+    .cta-btn:hover { background:linear-gradient(135deg,var(--gold-lt),var(--gold-pale)); color:var(--ink); transform:translateY(-2px); }
+    .hero__cover { position:relative; }
+    .hero__cover-img {
+      width:100%; max-width:300px; aspect-ratio:2/3; object-fit:cover;
+      border:1px solid rgba(201,168,76,.2);
+      box-shadow: -8px 8px 0 rgba(107,26,26,.4), 0 30px 80px rgba(0,0,0,.8);
+      transition: transform .4s, box-shadow .4s;
+    }
+    .hero__cover-img:hover { transform:rotate(-1deg) translateY(-5px); box-shadow:-12px 12px 0 rgba(107,26,26,.5), 0 40px 100px rgba(0,0,0,.9); }
+
+    @media(max-width:900px) {
+      .hero__inner { grid-template-columns:1fr; text-align:center; gap:3rem; padding-top:6rem; }
+      .hero__cover { order:-1; } .hero__cover-img { margin:0 auto; max-width:200px; }
+      .hero__tags { justify-content:center; }
+    }
+
+    /* ════════════════════════════════════════
+       DOSSIER
+    ════════════════════════════════════════ */
+    .dossier { background:var(--near-black); }
+    .dossier__inner { display:grid; grid-template-columns:1fr 2fr; gap:5rem; align-items:start; }
+    .dossier__sidebar { position:sticky; top:6rem; }
+    .dossier__stamp { font-family:var(--serif-display); font-size:.6rem; letter-spacing:.4em; text-transform:uppercase; color:var(--burgundy-lt); border:2px solid var(--burgundy); display:inline-block; padding:.4rem 1rem; transform:rotate(-3deg); margin-bottom:2rem; opacity:.8; }
+    .dossier__field { margin-bottom:1.5rem; }
+    .dossier__field-label { font-family:var(--serif-display); font-size:.55rem; letter-spacing:.3em; text-transform:uppercase; color:var(--smoke); margin-bottom:.3rem; }
+    .dossier__field-value { font-family:var(--serif-italic); font-style:italic; color:var(--ash); font-size:1rem; }
+    .dossier__text { font-family:var(--serif-body); font-size:1.05rem; line-height:1.9; color:var(--ash); }
+    .dossier__text p { margin-bottom:1.5rem; }
+    .dossier__text p:first-child { font-family:var(--serif-italic); font-style:italic; font-size:1.25rem; color:var(--parchment-dk); }
+    @media(max-width:800px) { .dossier__inner { grid-template-columns:1fr; } .dossier__sidebar { position:static; } }
+
+    /* ════════════════════════════════════════
+       CAROUSEL
+    ════════════════════════════════════════ */
+    .carousel-section { background:var(--black); overflow:hidden; }
+    .carousel__track-wrap { overflow:hidden; }
+    .carousel__track { display:flex; transition:transform .6s cubic-bezier(.25,.46,.45,.94); }
+    .char-card { min-width:300px; flex:0 0 300px; margin:0 1rem; background:var(--near-black); border:1px solid rgba(201,168,76,.1); position:relative; cursor:pointer; transition:border-color .4s; overflow:hidden; }
+    .char-card:hover { border-color:rgba(201,168,76,.35); }
+    .char-card::after { content:''; position:absolute; inset:0; background:linear-gradient(to top, rgba(10,7,5,.95) 30%, transparent 70%); pointer-events:none; }
+    .char-card__img { width:100%; height:380px; object-fit:cover; object-position:top; filter:sepia(.2) contrast(1.05); transition:filter .4s, transform .6s; }
+    .char-card:hover .char-card__img { filter:sepia(0) contrast(1.1); transform:scale(1.03); }
+    .char-card__body { position:absolute; bottom:0; left:0; right:0; padding:1.5rem; z-index:2; }
+    .char-card__role { font-family:var(--serif-display); font-size:.55rem; letter-spacing:.3em; text-transform:uppercase; color:var(--burgundy-lt); margin-bottom:.4rem; }
+    .char-card__name { font-family:var(--serif-display); font-size:1.3rem; color:var(--gold-lt); letter-spacing:.08em; margin-bottom:.8rem; }
+    .char-card__desc { font-family:var(--serif-italic); font-style:italic; font-size:.85rem; color:var(--ash); line-height:1.6; opacity:0; transform:translateY(10px); transition:opacity .4s, transform .4s; }
+    .char-card:hover .char-card__desc { opacity:1; transform:none; }
+    .carousel__controls { display:flex; justify-content:center; align-items:center; gap:2rem; margin-top:3rem; }
+    .carousel__btn { width:48px; height:48px; border:1px solid rgba(201,168,76,.3); background:transparent; color:var(--gold); font-size:1.2rem; cursor:pointer; transition:all .3s; display:flex; align-items:center; justify-content:center; }
+    .carousel__btn:hover { background:rgba(201,168,76,.1); border-color:var(--gold); }
+    .carousel__dots { display:flex; gap:.5rem; }
+    .carousel__dot { width:6px; height:6px; border-radius:0; background:var(--smoke); border:none; cursor:pointer; transition:background .3s, transform .3s; }
+    .carousel__dot.active { background:var(--gold); transform:scale(1.5); }
+    @media(max-width:600px) { .char-card { min-width:260px; flex:0 0 260px; } }
+
+    /* ════════════════════════════════════════
+       PROLOGUE
+    ════════════════════════════════════════ */
+    .prologue { background:var(--ink); position:relative; overflow:hidden; }
+    .prologue::before { content:'PROLOGUE'; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-family:var(--serif-display); font-size:clamp(5rem,18vw,15rem); font-weight:900; color:rgba(107,26,26,.06); white-space:nowrap; pointer-events:none; letter-spacing:.2em; }
+    .prologue__inner { position:relative; z-index:2; text-align:center; }
+    .dialogue { max-width:700px; margin:3rem auto; padding:3rem; background:rgba(17,13,10,.8); border-left:3px solid var(--burgundy); border-right:3px solid var(--burgundy); position:relative; }
+    .dialogue::before { content:'✦'; position:absolute; top:1rem; left:1.5rem; color:var(--burgundy-lt); font-size:.8rem; }
+    .dialogue::after  { content:'✦'; position:absolute; bottom:1rem; right:1.5rem; color:var(--burgundy-lt); font-size:.8rem; }
+    .dialogue__line { font-family:var(--serif-italic); font-style:italic; font-size:clamp(1.1rem,2.5vw,1.6rem); color:var(--parchment); line-height:1.8; margin-bottom:1.5rem; }
+    .dialogue__line:last-child { margin-bottom:0; }
+    .dialogue__speaker { font-family:var(--serif-display); font-size:.6rem; letter-spacing:.35em; text-transform:uppercase; color:var(--burgundy-lt); }
+    .prologue__cta { margin-top:4rem; }
+    .prologue__cta-text { font-family:var(--serif-italic); font-style:italic; font-size:1.1rem; color:var(--smoke); margin-bottom:1.5rem; }
+
+    /* ════════════════════════════════════════
+       AUTHOR (hidden admin trigger on portrait)
+    ════════════════════════════════════════ */
+    .author-section { background:var(--near-black); }
+    .author__inner { display:grid; grid-template-columns:280px 1fr; gap:5rem; align-items:center; }
+    .author__portrait-wrap { position:relative; width:220px; cursor:pointer; }
+    .author__portrait-wrap:hover .author__portrait { box-shadow:0 0 60px rgba(201,168,76,.25), 0 20px 60px rgba(0,0,0,.6); }
+    .author__portrait { width:220px; height:220px; border-radius:50%; object-fit:cover; object-position:top; border:3px solid var(--gold); filter:sepia(.15); box-shadow:0 0 40px rgba(201,168,76,.15), 0 20px 60px rgba(0,0,0,.6); transition:box-shadow .4s; }
+    .author__portrait-wrap::before { content:''; position:absolute; inset:-8px; border-radius:50%; border:1px solid rgba(201,168,76,.2); pointer-events:none; }
+    .author__portrait-wrap::after  { content:''; position:absolute; inset:-18px; border-radius:50%; border:1px solid rgba(201,168,76,.1); pointer-events:none; }
+    .author__name { font-family:var(--serif-display); font-size:clamp(2rem,4vw,3rem); color:var(--gold); letter-spacing:.08em; margin-bottom:1.5rem; }
+    .author__bio { font-family:var(--serif-body); font-size:1rem; line-height:1.85; color:var(--ash); margin-bottom:2rem; }
+    .author__bio p { margin-bottom:1rem; }
+    .author__socials { display:flex; gap:1rem; flex-wrap:wrap; }
+    .social-btn { display:inline-flex; align-items:center; gap:.5rem; font-family:var(--serif-display); font-size:.6rem; letter-spacing:.25em; text-transform:uppercase; color:var(--ash); border:1px solid rgba(201,168,76,.2); padding:.6rem 1.2rem; transition:all .3s; }
+    .social-btn:hover { color:var(--gold); border-color:var(--gold); background:rgba(201,168,76,.1); }
+    .social-btn svg { width:14px; height:14px; fill:currentColor; flex-shrink:0; }
+    @media(max-width:800px) {
+      .author__inner { grid-template-columns:1fr; text-align:center; }
+      .author__portrait-wrap { margin:0 auto; }
+      .author__socials { justify-content:center; }
+    }
+
+    /* ════════════════════════════════════════
+       COMMUNITY HUB
+    ════════════════════════════════════════ */
+    .hub { background:var(--black); }
+    .hub__inner { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+    .form-field { margin-bottom:1.5rem; }
+    .form-label { display:block; font-family:var(--serif-display); font-size:.6rem; letter-spacing:.3em; text-transform:uppercase; color:var(--smoke); margin-bottom:.6rem; }
+    .form-input, .form-textarea { width:100%; background:var(--near-black); border:1px solid rgba(201,168,76,.15); color:var(--ash); font-family:var(--serif-body); font-size:1rem; padding:.8rem 1rem; outline:none; transition:border-color .3s; resize:vertical; }
+    .form-input:focus, .form-textarea:focus { border-color:rgba(201,168,76,.5); }
+    .form-input::placeholder, .form-textarea::placeholder { color:var(--smoke); font-style:italic; }
+    .form-textarea { min-height:120px; }
+    .submit-btn { font-family:var(--serif-display); font-size:.65rem; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); border:1px solid var(--gold); background:transparent; padding:.9rem 2.5rem; cursor:pointer; transition:all .3s; width:100%; }
+    .submit-btn:hover { background:rgba(201,168,76,.1); color:var(--gold-lt); }
+    .messages-area { max-height:600px; overflow-y:auto; scrollbar-width:thin; scrollbar-color:var(--burgundy) var(--near-black); }
+    .messages-area::-webkit-scrollbar { width:4px; }
+    .messages-area::-webkit-scrollbar-thumb { background:var(--burgundy); }
+    .clue-entry { background:var(--near-black); border:1px solid rgba(201,168,76,.08); border-left:3px solid var(--burgundy); padding:1.2rem 1.5rem; margin-bottom:1rem; }
+    .clue-entry__header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:.6rem; gap:1rem; }
+    .clue-entry__user { font-family:var(--serif-display); font-size:.7rem; letter-spacing:.15em; text-transform:uppercase; color:var(--gold); }
+    .clue-entry__time { font-family:var(--serif-italic); font-style:italic; font-size:.75rem; color:var(--smoke); white-space:nowrap; }
+    .clue-entry__msg { font-family:var(--serif-body); font-size:.95rem; color:var(--ash); line-height:1.7; }
+    .clue-entry__reply { margin-top:1rem; padding-top:.8rem; border-top:1px solid rgba(201,168,76,.1); }
+    .clue-entry__reply-label { font-family:var(--serif-display); font-size:.55rem; letter-spacing:.25em; text-transform:uppercase; color:var(--forest-mid,#2a5235); margin-bottom:.4rem; }
+    .clue-entry__reply-text { font-family:var(--serif-italic); font-style:italic; font-size:.9rem; color:var(--parchment-dk); }
+    @media(max-width:900px) { .hub__inner { grid-template-columns:1fr; } }
+
+    /* ════════════════════════════════════════
+       FOOTER
+    ════════════════════════════════════════ */
+    .footer { background:var(--ink); padding:3rem 2rem; text-align:center; border-top:1px solid rgba(201,168,76,.1); }
+    .footer__brand { font-family:var(--serif-display); font-size:.65rem; letter-spacing:.4em; text-transform:uppercase; color:var(--smoke); margin-bottom:1rem; }
+    .footer__copy { font-family:var(--serif-italic); font-style:italic; font-size:.85rem; color:var(--smoke); }
+    .footer__links { display:flex; justify-content:center; gap:2rem; margin-top:1.5rem; list-style:none; flex-wrap:wrap; }
+    .footer__links a { font-family:var(--serif-display); font-size:.6rem; letter-spacing:.2em; text-transform:uppercase; color:var(--smoke); transition:color .3s; }
+    .footer__links a:hover { color:var(--gold); }
+
+    /* ════════════════════════════════════════
+       ADMIN LOGIN MODAL
+    ════════════════════════════════════════ */
+    .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.85); z-index:1000; align-items:center; justify-content:center; backdrop-filter:blur(4px); }
+    .modal-overlay.open { display:flex; animation:fadeIn .3s ease; }
+    .modal { background:var(--near-black); border:1px solid rgba(201,168,76,.2); max-width:420px; width:90%; padding:3rem; position:relative; animation:modalIn .3s ease; }
+    .modal::before { content:''; position:absolute; inset:-1px; background:linear-gradient(135deg, rgba(201,168,76,.15), transparent, rgba(107,26,26,.15)); pointer-events:none; }
+    .modal__close { position:absolute; top:1rem; right:1rem; background:none; border:none; color:var(--smoke); cursor:pointer; font-size:1.2rem; transition:color .3s; }
+    .modal__close:hover { color:var(--gold); }
+    .modal__title { font-family:var(--serif-display); font-size:1.2rem; color:var(--gold); letter-spacing:.1em; text-align:center; margin-bottom:.5rem; }
+    .modal__subtitle { font-family:var(--serif-italic); font-style:italic; font-size:.9rem; color:var(--smoke); text-align:center; margin-bottom:2rem; }
+    .modal .form-input { margin-bottom:1rem; }
+    .modal__btn { width:100%; font-family:var(--serif-display); font-size:.7rem; letter-spacing:.3em; text-transform:uppercase; background:linear-gradient(135deg,var(--gold),var(--gold-lt)); color:var(--ink); border:none; padding:1rem; cursor:pointer; transition:all .3s; margin-top:.5rem; }
+    .modal__btn:hover { opacity:.9; transform:translateY(-1px); }
+    .modal__error { color:#e8a0a0; font-family:var(--serif-italic); font-style:italic; font-size:.85rem; text-align:center; margin-top:1rem; display:none; }
+
+    /* ════════════════════════════════════════
+       ADMIN DASHBOARD
+    ════════════════════════════════════════ */
+    .admin-panel { display:none; position:fixed; inset:0; z-index:500; overflow-y:auto; background:var(--ink); }
+    .admin-panel.open { display:block; animation:fadeIn .3s ease; }
+    .admin-header { background:var(--near-black); border-bottom:1px solid rgba(201,168,76,.2); padding:1.5rem 2rem; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:10; }
+    .admin-header__title { font-family:var(--serif-display); font-size:1rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); }
+    .admin-header__close { background:none; border:1px solid rgba(201,168,76,.3); color:var(--gold); padding:.5rem 1rem; cursor:pointer; font-family:var(--serif-display); font-size:.6rem; letter-spacing:.2em; text-transform:uppercase; transition:all .3s; }
+    .admin-header__close:hover { background:rgba(201,168,76,.1); }
+    .admin-body { padding:2rem; max-width:1100px; margin:0 auto; }
+    .admin-tabs { display:flex; gap:0; border-bottom:1px solid rgba(201,168,76,.2); margin-bottom:2rem; overflow-x:auto; }
+    .admin-tab { font-family:var(--serif-display); font-size:.6rem; letter-spacing:.2em; text-transform:uppercase; color:var(--smoke); background:none; border:none; padding:1rem 1.5rem; cursor:pointer; transition:all .3s; white-space:nowrap; border-bottom:2px solid transparent; }
+    .admin-tab.active { color:var(--gold); border-bottom-color:var(--gold); }
+    .admin-tab:hover { color:var(--ash); }
+    .admin-section { display:none; }
+    .admin-section.active { display:block; animation:fadeIn .3s ease; }
+    .admin-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+    .admin-field { margin-bottom:1.5rem; }
+    .admin-label { display:block; font-family:var(--serif-display); font-size:.55rem; letter-spacing:.25em; text-transform:uppercase; color:var(--smoke); margin-bottom:.5rem; }
+    .admin-input, .admin-textarea, .admin-select {
+      width:100%; background:rgba(201,168,76,.03); border:1px solid rgba(201,168,76,.15);
+      color:var(--ash); font-family:var(--serif-body); font-size:.95rem; padding:.7rem 1rem;
+      outline:none; transition:border-color .3s;
+    }
+    .admin-input:focus, .admin-textarea:focus, .admin-select:focus { border-color:rgba(201,168,76,.4); }
+    .admin-textarea { min-height:120px; resize:vertical; }
+    .admin-select option { background:var(--near-black); }
+    .admin-save-btn { font-family:var(--serif-display); font-size:.65rem; letter-spacing:.3em; text-transform:uppercase; background:linear-gradient(135deg,var(--gold),var(--gold-lt)); color:var(--ink); border:none; padding:.9rem 2.5rem; cursor:pointer; transition:all .3s; }
+    .admin-save-btn:hover { opacity:.9; transform:translateY(-1px); }
+    .admin-danger-btn { font-family:var(--serif-display); font-size:.6rem; letter-spacing:.2em; text-transform:uppercase; background:transparent; color:var(--burgundy-lt); border:1px solid var(--burgundy); padding:.6rem 1.2rem; cursor:pointer; transition:all .3s; }
+    .admin-danger-btn:hover { background:rgba(107,26,26,.2); }
+    .admin-success { display:none; background:rgba(28,58,36,.3); border:1px solid rgba(42,82,53,.5); color:#a0d4b0; font-family:var(--serif-italic); font-style:italic; font-size:.9rem; padding:.8rem 1.2rem; margin-bottom:1.5rem; }
+    .admin-section-title { font-family:var(--serif-display); font-size:1rem; color:var(--gold); letter-spacing:.1em; margin-bottom:1.5rem; padding-bottom:.8rem; border-bottom:1px solid rgba(201,168,76,.15); }
+    /* Character list */
+    .char-admin-list { margin-bottom:2rem; }
+    .char-admin-item { background:rgba(201,168,76,.03); border:1px solid rgba(201,168,76,.1); padding:1rem 1.5rem; margin-bottom:.8rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+    .char-admin-item__name { font-family:var(--serif-display); font-size:.85rem; color:var(--ash); }
+    .char-admin-item__role { font-family:var(--serif-italic); font-style:italic; font-size:.8rem; color:var(--smoke); }
+    .char-admin-actions { display:flex; gap:.5rem; }
+    .char-edit-btn { font-family:var(--serif-display); font-size:.55rem; letter-spacing:.15em; text-transform:uppercase; background:transparent; color:var(--gold); border:1px solid rgba(201,168,76,.3); padding:.4rem .8rem; cursor:pointer; transition:all .3s; }
+    .char-edit-btn:hover { background:rgba(201,168,76,.1); }
+    /* Comment moderation */
+    .comment-admin-item { background:rgba(201,168,76,.03); border:1px solid rgba(201,168,76,.1); border-left:3px solid var(--burgundy); padding:1rem 1.5rem; margin-bottom:1rem; }
+    .comment-admin-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:.5rem; }
+    .comment-admin-user { font-family:var(--serif-display); font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); }
+    .comment-admin-time { font-family:var(--serif-italic); font-style:italic; font-size:.75rem; color:var(--smoke); }
+    .comment-admin-msg { font-family:var(--serif-body); font-size:.9rem; color:var(--ash); margin-bottom:.8rem; }
+    .comment-admin-reply-field { width:100%; background:rgba(0,0,0,.3); border:1px solid rgba(201,168,76,.15); color:var(--ash); font-family:var(--serif-body); font-size:.85rem; padding:.5rem .8rem; outline:none; margin-bottom:.6rem; }
+    .img-preview { width:60px; height:60px; object-fit:cover; border-radius:50%; border:1px solid rgba(201,168,76,.2); margin-top:.5rem; display:none; }
+    .cover-preview { max-width:100px; border:1px solid rgba(201,168,76,.2); margin-top:.5rem; display:none; }
+    @media(max-width:700px) { .admin-grid { grid-template-columns:1fr; } }
+
+    /* ════════════════════════════════════════
+       MOBILE SECTION PADDING
+    ════════════════════════════════════════ */
+    @media(max-width:600px) {
+      .section { padding:4rem 0; }
+      .container, .container--narrow { padding:0 1.2rem; }
+      .dialogue { padding:1.5rem; }
+      .admin-tabs { gap:0; }
+      .admin-tab { padding:.8rem 1rem; font-size:.55rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ NAVIGATION ══════════════ -->
+<nav class="nav" id="mainNav">
+  <div class="nav__brand">Ryuzaki Academy</div>
+  <ul class="nav__links" id="navLinks">
+    <li><a href="#dossier" onclick="closeNav()">Dossier</a></li>
+    <li><a href="#council" onclick="closeNav()">Council</a></li>
+    <li><a href="#prologue" onclick="closeNav()">Prologue</a></li>
+    <li><a href="#author" onclick="closeNav()">Author</a></li>
+    <li><a href="#community" onclick="closeNav()">Community</a></li>
+    <li><a id="navWattpad" href="https://www.wattpad.com/story/402735862-reckless-mai-tanaka" target="_blank" rel="noopener">Read</a></li>
+  </ul>
+  <button class="nav__hamburger" id="hamburger" aria-label="Menu">☰</button>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero" id="hero">
+  <div class="hero__bg"></div>
+  <span class="candle c1" aria-hidden="true"></span>
+  <span class="candle c2" aria-hidden="true"></span>
+  <span class="candle c3" aria-hidden="true"></span>
+  <span class="candle c4" aria-hidden="true"></span>
+  <span class="candle c5" aria-hidden="true"></span>
+  <div class="hero__inner">
+    <div class="hero__content">
+      <p class="hero__eyebrow fade-up">A PlumaNiMaria Mystery — Ryuzaki Academy</p>
+      <h1 class="hero__title fade-up d1" id="heroTitle">RECKLESS:<br/>MAI TANAKA</h1>
+      <p class="hero__subtitle fade-up d2" id="heroSubtitle">Some secrets are worth dying for. Some boys are worth fighting.</p>
+      <p class="hero__author fade-up d2">By <span id="heroAuthor">PlumaNiMaria</span></p>
+      <div class="hero__tags fade-up d3" id="heroTags">
+        <span class="tag">Academy</span><span class="tag">Council</span>
+        <span class="tag">Detective</span><span class="tag">Fiction</span>
+        <span class="tag">Highschool</span><span class="tag">Manipulation</span>
+        <span class="tag">Mystery-Thriller</span>
+      </div>
+      <a id="heroCtaBtn" href="https://www.wattpad.com/story/402735862-reckless-mai-tanaka" target="_blank" rel="noopener" class="cta-btn fade-up d4">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 19V5h16v14H4zm2-2h12V7H6v10z"/></svg>
+        Read on Wattpad
+      </a>
+    </div>
+    <div class="hero__cover fade-up d2">
+      <img id="heroCoverImg" src="https://img.wattpad.com/cover/402735862-256-k205038.jpg" alt="Book Cover" class="hero__cover-img" />
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ DOSSIER ══════════════ -->
+<section class="section dossier" id="dossier">
+  <div class="container">
+    <div class="dossier__inner">
+      <div class="dossier__sidebar reveal">
+        <div class="dossier__stamp">Classified</div>
+        <div class="dossier__field"><div class="dossier__field-label">File Code</div><div class="dossier__field-value">MAI-TANAKA</div></div>
+        <div class="dossier__field"><div class="dossier__field-label">Classification</div><div class="dossier__field-value">Mystery Thriller</div></div>
+        <div class="dossier__field"><div class="dossier__field-label">Academy</div><div class="dossier__field-value">Ryuzaki Academy</div></div>
+        <div class="dossier__field"><div class="dossier__field-label">Status</div><div class="dossier__field-value">Ongoing — Active Threat</div></div>
+        <div class="dossier__field"><div class="dossier__field-label">Tags</div><div class="dossier__field-value" id="dossierTags">Academy · Council · Mystery-Thriller</div></div>
+        <div class="divider" style="margin-top:2rem;"></div>
+        <div style="margin-top:2rem;">
+          <p class="section-label">Threat Assessment</p>
+          <p style="font-family:var(--serif-italic);font-style:italic;font-size:.95rem;color:var(--smoke);margin-top:.8rem;line-height:1.7;">"She notices things others don't. Asks questions no one else dares."</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <p class="section-label" style="margin-bottom:.8rem;">— The Dossier on Mai Tanaka</p>
+        <h2 class="section-title" style="margin-bottom:2.5rem;">Subject File</h2>
+        <div class="dossier__text" id="dossierText">
+          <p>The new secretary has arrived... Fearless. Reckless. Unapologetic.</p>
+          <p>Mai Tanaka didn't ask to be placed in the center of Ryuzaki Academy's most dangerous circle — the Student Council. A group that doesn't just govern the school. They own it.</p>
+          <p>Fearless. Reckless. Unapologetic. Welcome to Ryuzaki Academy. Watch your back.</p>
+        </div>
+        <div style="margin-top:3rem;">
+          <a id="dossierCtaBtn" href="https://www.wattpad.com/story/402735862-reckless-mai-tanaka" target="_blank" rel="noopener" class="cta-btn">Continue Reading →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ COUNCIL CAROUSEL ══════════════ -->
+<section class="section carousel-section" id="council">
+  <div class="container">
+    <div style="text-align:center;" class="reveal">
+      <p class="section-label">— Ryuzaki Academy</p>
+      <div class="divider--ornament"><span class="ornament">✦</span></div>
+      <h2 class="section-title">The Council</h2>
+      <p style="font-family:var(--serif-italic);font-style:italic;color:var(--smoke);margin-top:1rem;font-size:1.05rem;">They don't just govern the school. They own it.</p>
+    </div>
+  </div>
+  <div class="reveal" id="charCarousel" style="margin-top:3rem;">
+    <div class="carousel__track-wrap">
+      <div class="carousel__track" id="carouselTrack"></div>
+    </div>
+    <div class="container">
+      <div class="carousel__controls">
+        <button class="carousel__btn" id="prevBtn" aria-label="Previous">←</button>
+        <div class="carousel__dots" id="carouselDots"></div>
+        <button class="carousel__btn" id="nextBtn" aria-label="Next">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ PROLOGUE ══════════════ -->
+<section class="section prologue" id="prologue">
+  <div class="container--narrow">
+    <div class="prologue__inner">
+      <div class="reveal" style="text-align:center;">
+        <p class="section-label">— Chapter One</p>
+        <div class="divider--ornament"><span class="ornament">✦</span></div>
+        <h2 class="section-title">The Prologue</h2>
+      </div>
+      <div class="dialogue reveal">
+        <p class="dialogue__speaker" style="margin-bottom:1.5rem;" id="prologueSpeaker">— The Council Room, Ryuzaki Academy</p>
+        <p class="dialogue__line" id="prologueLine1">"Ugly boys like you tend to cheat."</p>
+        <div style="height:1px;background:rgba(107,26,26,.4);margin:1.5rem 0;"></div>
+        <p class="dialogue__line" id="prologueLine2">The silence that followed wasn't empty.</p>
+        <p class="dialogue__line" id="prologueLine3">It was the kind that fills a room like smoke — slow, deliberate, and impossible to ignore.</p>
+        <div style="height:1px;background:rgba(107,26,26,.4);margin:1.5rem 0;"></div>
+        <p class="dialogue__line" id="prologueLine4">"You're the new secretary."</p>
+        <p class="dialogue__line" style="color:var(--burgundy-lt);" id="prologueLine5">It wasn't a question.</p>
+      </div>
+      <div class="prologue__cta reveal">
+        <p class="prologue__cta-text" id="prologueCtaText">The mystery begins here. Five pages in, you'll know you can't put it down.</p>
+        <a id="prologueCtaBtn" href="https://www.wattpad.com/story/402735862-reckless-mai-tanaka" target="_blank" rel="noopener" class="cta-btn" style="display:inline-flex;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+          <span id="prologueBtnText">Unravel the Mystery on Wattpad</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ AUTHOR ══════════════ -->
+<section class="section author-section" id="author">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:4rem;">
+      <p class="section-label">— The Mind Behind the Mystery</p>
+      <div class="divider--ornament"><span class="ornament">✦</span></div>
+      <h2 class="section-title">The Author</h2>
+    </div>
+    <div class="author__inner">
+      <div class="reveal">
+        <!-- HIDDEN ADMIN TRIGGER: clicking author portrait opens login -->
+        <div class="author__portrait-wrap" id="authorPortraitTrigger" title="PlumaNiMaria">
+          <img id="authorImg" src="https://img.wattpad.com/useravatar/PlumaNiMaria.128.559060.jpg" alt="PlumaNiMaria" class="author__portrait" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%231a0e0a%22/><text x=%2250%22 y=%2265%22 font-size=%2240%22 text-anchor=%22middle%22 fill=%22%23c9a84c%22>✦</text></svg>';" />
+        </div>
+      </div>
+      <div class="reveal">
+        <p class="section-label" style="margin-bottom:.5rem;">Penname</p>
+        <h2 class="author__name" id="authorName">PlumaNiMaria</h2>
+        <div class="author__bio" id="authorBio">
+          <p>PlumaNiMaria is a storyteller of shadows and sentiment — a Filipino author who writes the kind of fiction that keeps you awake at 2 AM, heart racing, unable to put your phone down.</p>
+          <p>Known for her signature blend of dark romance, psychological tension, and morally complex characters, she crafts worlds where nothing is as it seems and no one is entirely innocent.</p>
+          <p>"RECKLESS: MAI TANAKA" is her most ambitious work — a mystery thriller set in the gilded halls of elite academia, where every smile hides a secret and every secret has a price.</p>
+        </div>
+        <div class="author__socials" id="authorSocials">
+          <a id="socialWattpad" href="https://www.wattpad.com/user/PlumaNiMaria" target="_blank" rel="noopener" class="social-btn">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4V4zm2 2v12h12V6H6z"/></svg>Wattpad
+          </a>
+          <a id="socialFacebook" href="https://facebook.com/PlumaNiMaria" target="_blank" rel="noopener" class="social-btn">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>Facebook
+          </a>
+          <a id="socialInstagram" href="https://instagram.com/PlumaNiMaria" target="_blank" rel="noopener" class="social-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>Instagram
+          </a>
+          <a id="socialTiktok" href="https://tiktok.com/@PlumaNiMaria" target="_blank" rel="noopener" class="social-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 1 0 4.33 6.03V8.69a8.16 8.16 0 0 0 4.77 1.52V6.76a4.85 4.85 0 0 1-1-.07z"/></svg>TikTok
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ COMMUNITY HUB ══════════════ -->
+<section class="section hub" id="community">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:4rem;">
+      <p class="section-label">— The Ryuzaki Community Hub</p>
+      <div class="divider--ornament"><span class="ornament">✦</span></div>
+      <h2 class="section-title">Leave a Clue</h2>
+      <p style="font-family:var(--serif-italic);font-style:italic;color:var(--smoke);margin-top:1rem;">The investigation is open. Every informant welcome.</p>
+    </div>
+    <div class="hub__inner">
+      <div class="reveal">
+        <p class="section-label" style="margin-bottom:1.5rem;">— Submit Your Clue</p>
+        <div class="form-field">
+          <label class="form-label" for="clueUser">Codename (optional)</label>
+          <input type="text" id="clueUser" class="form-input" placeholder="Enter a codename, or remain anonymous..." maxlength="100" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="clueMsg">Your Clue *</label>
+          <textarea id="clueMsg" class="form-textarea" placeholder="What have you uncovered in the halls of Ryuzaki Academy?" maxlength="1000"></textarea>
+        </div>
+        <button class="submit-btn" onclick="submitClue()">File This Clue →</button>
+        <p id="clueSuccess" style="display:none;color:var(--gold);font-family:var(--serif-italic);font-style:italic;font-size:.9rem;margin-top:1rem;">✦ Your clue has been filed in the archives.</p>
+      </div>
+      <div class="reveal">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+          <p class="section-label">— Archive (<span id="clueCount">0</span> clues)</p>
+          <button onclick="renderClues()" style="background:none;border:none;color:var(--smoke);cursor:pointer;font-family:var(--serif-display);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;transition:color .3s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--smoke)'">↻ Refresh</button>
+        </div>
+        <div class="messages-area" id="messagesArea">
+          <div class="clue-entry" style="border-left-color:var(--gold);">
+            <div class="clue-entry__header">
+              <span class="clue-entry__user">Anonymous Informant</span>
+              <span class="clue-entry__time">Be the first to leave a clue</span>
+            </div>
+            <p class="clue-entry__msg">The archives are open. What have you discovered?</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer class="footer">
+  <p class="footer__brand">Ryuzaki Academy · Classified Archives</p>
+  <p class="footer__copy">RECKLESS: MAI TANAKA — A story by <a id="footerAuthorLink" href="https://www.wattpad.com/user/PlumaNiMaria" target="_blank">PlumaNiMaria</a>. <a id="footerWattpadLink" href="https://www.wattpad.com/story/402735862-reckless-mai-tanaka" target="_blank">Read on Wattpad.</a></p>
+  <p class="footer__copy" style="margin-top:.5rem;font-size:.8rem;">Fan site. All story rights belong to PlumaNiMaria.</p>
+  <ul class="footer__links">
+    <li><a href="#hero">Home</a></li><li><a href="#dossier">Dossier</a></li>
+    <li><a href="#council">Council</a></li><li><a href="#prologue">Prologue</a></li>
+    <li><a href="#author">Author</a></li><li><a href="#community">Community</a></li>
+  </ul>
+</footer>
+
+<!-- ══════════════ ADMIN LOGIN MODAL ══════════════ -->
+<div class="modal-overlay" id="loginModal" role="dialog" aria-modal="true" aria-label="Admin Login">
+  <div class="modal">
+    <button class="modal__close" onclick="closeLoginModal()" aria-label="Close">✕</button>
+    <p class="modal__title">Inner Sanctum</p>
+    <p class="modal__subtitle">Council Administration Access</p>
+    <div class="form-field">
+      <label class="form-label" for="adminUser">Username</label>
+      <input type="text" id="adminUser" class="form-input" placeholder="Enter username..." autocomplete="username" />
+    </div>
+    <div class="form-field">
+      <label class="form-label" for="adminPass">Password</label>
+      <input type="password" id="adminPass" class="form-input" placeholder="Enter password..." autocomplete="current-password" onkeydown="if(event.key==='Enter') attemptLogin()" />
+    </div>
+    <button class="modal__btn" onclick="attemptLogin()">Enter the Sanctum →</button>
+    <p class="modal__error" id="loginError">Invalid credentials. Access denied.</p>
+  </div>
+</div>
+
+<!-- ══════════════ ADMIN DASHBOARD ══════════════ -->
+<div class="admin-panel" id="adminPanel" role="dialog" aria-modal="true" aria-label="Admin Dashboard">
+  <div class="admin-header">
+    <span class="admin-header__title">✦ Ryuzaki Council — Administration</span>
+    <button class="admin-header__close" onclick="closeAdmin()">✕ Exit Sanctum</button>
+  </div>
+  <div class="admin-body">
+
+    <!-- TABS -->
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="switchTab('story')">Story</button>
+      <button class="admin-tab" onclick="switchTab('cover')">Cover & Media</button>
+      <button class="admin-tab" onclick="switchTab('prologue')">Prologue</button>
+      <button class="admin-tab" onclick="switchTab('characters')">Characters</button>
+      <button class="admin-tab" onclick="switchTab('author')">Author</button>
+      <button class="admin-tab" onclick="switchTab('links')">Links</button>
+      <button class="admin-tab" onclick="switchTab('comments')">Comments</button>
+      <button class="admin-tab" onclick="switchTab('settings')">Settings</button>
+    </div>
+
+    <!-- STORY TAB -->
+    <div class="admin-section active" id="tab-story">
+      <h3 class="admin-section-title">Story Information</h3>
+      <div id="storySaveMsg" class="admin-success">✦ Story details saved successfully.</div>
+      <div class="admin-grid">
+        <div class="admin-field">
+          <label class="admin-label">Story Title</label>
+          <input type="text" id="aStoryTitle" class="admin-input" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Subtitle / Tagline</label>
+          <input type="text" id="aStorySubtitle" class="admin-input" />
+        </div>
+      </div>
+      <div class="admin-field">
+        <label class="admin-label">Tags (comma separated)</label>
+        <input type="text" id="aStoryTags" class="admin-input" />
+      </div>
+      <div class="admin-field">
+        <label class="admin-label">Story Description / Dossier Text</label>
+        <textarea id="aStoryDesc" class="admin-textarea" style="min-height:200px;"></textarea>
+      </div>
+      <button class="admin-save-btn" onclick="saveStory()">Save Story Details</button>
+    </div>
+
+    <!-- COVER & MEDIA TAB -->
+    <div class="admin-section" id="tab-cover">
+      <h3 class="admin-section-title">Cover Photo & Media</h3>
+      <div id="coverSaveMsg" class="admin-success">✦ Cover & media saved successfully.</div>
+      <div class="admin-grid">
+        <div class="admin-field">
+          <label class="admin-label">Book Cover Image URL</label>
+          <input type="url" id="aCoverUrl" class="admin-input" placeholder="https://..." oninput="previewCover(this.value)" />
+          <img id="coverPreview" class="cover-preview" alt="Cover preview" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Hero Section Background</label>
+          <p style="font-family:var(--serif-italic);font-style:italic;font-size:.85rem;color:var(--smoke);margin-top:.3rem;">Currently using atmospheric CSS gradients. Paste an image URL to override.</p>
+          <input type="url" id="aHeroBgUrl" class="admin-input" style="margin-top:.8rem;" placeholder="https://... (optional)" />
+        </div>
+      </div>
+      <button class="admin-save-btn" onclick="saveCover()">Save Cover & Media</button>
+    </div>
+
+    <!-- PROLOGUE TAB -->
+    <div class="admin-section" id="tab-prologue">
+      <h3 class="admin-section-title">Prologue Section</h3>
+      <div id="prologueSaveMsg" class="admin-success">✦ Prologue saved successfully.</div>
+      <div class="admin-field">
+        <label class="admin-label">Scene Location Label</label>
+        <input type="text" id="aPrologueSpeaker" class="admin-input" placeholder="— The Council Room, Ryuzaki Academy" />
+      </div>
+      <div class="admin-field">
+        <label class="admin-label">Dialogue Line 1</label>
+        <input type="text" id="aPrologueLine1" class="admin-input" />
+      </div>
+      <div class="admin-field">
+        <label class="admin-label">Dialogue Line 2</label>
+        <input type="text" id="aPrologueLine2" class="admin-input" />
+      </div>
+      <div class="admin-field">
+        <label class="admin-label">Dialogue Line 3</label>
+        <input type="text" id="aPrologueLine3" class="admin-input" />
+      </div>
+      <div class="admin-field">
+        <label class="admin-label">Dialogue Line 4</label>
+        <input type="text" id="aPrologueLine4" class="admin-input" />
+      </div>
+      <div class="admin-field">
+        <label class="admin-label">Dialogue Line 5</label>
+        <input type="text" id="aPrologueLine5" class="admin-input" />
+      </div>
+      <div class="admin-grid">
+        <div class="admin-field">
+          <label class="admin-label">Call-to-Action Text</label>
+          <input type="text" id="aPrologueCtaText" class="admin-input" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Button Label</label>
+          <input type="text" id="aPrologueBtnText" class="admin-input" />
+        </div>
+      </div>
+      <button class="admin-save-btn" onclick="savePrologue()">Save Prologue</button>
+    </div>
+
+    <!-- CHARACTERS TAB -->
+    <div class="admin-section" id="tab-characters">
+      <h3 class="admin-section-title">Council Characters</h3>
+      <div id="charSaveMsg" class="admin-success">✦ Characters saved successfully.</div>
+      <div class="char-admin-list" id="charAdminList"></div>
+      <div style="border:1px solid rgba(201,168,76,.15);padding:1.5rem;margin-top:2rem;">
+        <h4 style="font-family:var(--serif-display);font-size:.85rem;color:var(--gold);letter-spacing:.1em;margin-bottom:1.5rem;" id="charFormTitle">Add New Character</h4>
+        <input type="hidden" id="editingCharIdx" value="-1" />
+        <div class="admin-grid">
+          <div class="admin-field">
+            <label class="admin-label">Name</label>
+            <input type="text" id="cName" class="admin-input" placeholder="Character name" />
+          </div>
+          <div class="admin-field">
+            <label class="admin-label">Role Title</label>
+            <input type="text" id="cRoleTitle" class="admin-input" placeholder="e.g. Council President" />
+          </div>
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Image URL</label>
+          <input type="url" id="cImg" class="admin-input" placeholder="https://..." oninput="previewCharImg(this.value)" />
+          <img id="charImgPreview" class="img-preview" alt="Preview" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Description</label>
+          <textarea id="cDesc" class="admin-textarea" style="min-height:80px;" placeholder="Character description..."></textarea>
+        </div>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <button class="admin-save-btn" onclick="saveChar()">Save Character</button>
+          <button class="admin-danger-btn" onclick="cancelCharEdit()" id="cancelCharBtn" style="display:none;">Cancel Edit</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUTHOR TAB -->
+    <div class="admin-section" id="tab-author">
+      <h3 class="admin-section-title">Author Profile</h3>
+      <div id="authorSaveMsg" class="admin-success">✦ Author profile saved successfully.</div>
+      <div class="admin-grid">
+        <div class="admin-field">
+          <label class="admin-label">Pen Name</label>
+          <input type="text" id="aAuthorName" class="admin-input" />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Profile Photo URL</label>
+          <input type="url" id="aAuthorImg" class="admin-input" placeholder="https://..." oninput="previewAuthorImg(this.value)" />
+          <img id="authorImgPreview" class="img-preview" alt="Author preview" />
+        </div>
+      </div>
+      <div class="admin-field">
+        <label class="admin-label">Bio (each paragraph on a new line)</label>
+        <textarea id="aAuthorBio" class="admin-textarea" style="min-height:180px;"></textarea>
+      </div>
+      <button class="admin-save-btn" onclick="saveAuthor()">Save Author Profile</button>
+    </div>
+
+    <!-- LINKS TAB -->
+    <div class="admin-section" id="tab-links">
+      <h3 class="admin-section-title">Links & Social Media</h3>
+      <div id="linksSaveMsg" class="admin-success">✦ Links saved successfully.</div>
+      <div class="admin-grid">
+        <div class="admin-field">
+          <label class="admin-label">Wattpad Story Link</label>
+          <input type="url" id="aLinkWattpadStory" class="admin-input" placeholder="https://www.wattpad.com/story/..." />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Wattpad Profile Link</label>
+          <input type="url" id="aLinkWattpadProfile" class="admin-input" placeholder="https://www.wattpad.com/user/..." />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Facebook URL</label>
+          <input type="url" id="aLinkFacebook" class="admin-input" placeholder="https://facebook.com/..." />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Instagram URL</label>
+          <input type="url" id="aLinkInstagram" class="admin-input" placeholder="https://instagram.com/..." />
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">TikTok URL</label>
+          <input type="url" id="aLinkTiktok" class="admin-input" placeholder="https://tiktok.com/@..." />
+        </div>
+      </div>
+      <button class="admin-save-btn" onclick="saveLinks()">Save Links</button>
+    </div>
+
+    <!-- COMMENTS TAB -->
+    <div class="admin-section" id="tab-comments">
+      <h3 class="admin-section-title">Community Clues — Moderation</h3>
+      <div id="commentAdminList"></div>
+    </div>
+
+    <!-- SETTINGS TAB -->
+    <div class="admin-section" id="tab-settings">
+      <h3 class="admin-section-title">Site Settings</h3>
+      <div id="settingsSaveMsg" class="admin-success">✦ Settings saved.</div>
+      <div class="admin-field" style="max-width:400px;">
+        <label class="admin-label">Change Admin Password</label>
+        <input type="password" id="aNewPass" class="admin-input" placeholder="New password..." style="margin-bottom:.8rem;" />
+        <input type="password" id="aConfPass" class="admin-input" placeholder="Confirm new password..." />
+        <p id="passError" style="display:none;color:#e8a0a0;font-family:var(--serif-italic);font-style:italic;font-size:.85rem;margin-top:.5rem;">Passwords do not match.</p>
+      </div>
+      <div class="admin-field" style="max-width:400px;">
+        <label class="admin-label">Change Admin Username</label>
+        <input type="text" id="aNewUser" class="admin-input" placeholder="New username..." />
+      </div>
+      <button class="admin-save-btn" onclick="saveSettings()">Save Settings</button>
+      <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(201,168,76,.1);">
+        <h4 style="font-family:var(--serif-display);font-size:.8rem;color:var(--burgundy-lt);letter-spacing:.1em;margin-bottom:1rem;">DANGER ZONE</h4>
+        <button class="admin-danger-btn" onclick="clearAllComments()">Clear All Community Clues</button>
+      </div>
+    </div>
+
+  </div><!-- end admin-body -->
+</div><!-- end admin-panel -->
+
+<!-- ══════════════ JAVASCRIPT ══════════════ -->
+<script>
+/* ─────────────────────────────────────────────
+   DATA STORE  (localStorage for persistence)
+───────────────────────────────────────────── */
+const STORE_KEY = 'reckless_data';
+
+const DEFAULT_DATA = {
+  auth: { user: 'admin', pass: 'ryuzaki2024' },
+  story: {
+    title: 'RECKLESS:\nMAI TANAKA',
+    subtitle: 'Some secrets are worth dying for. Some boys are worth fighting.',
+    tags: 'Academy, Council, Detective, Fiction, Highschool, Manipulation, Mystery-Thriller',
+    description: `The new secretary has arrived... Fearless. Reckless. Unapologetic.
+
+Mai Tanaka didn't ask to be placed in the center of Ryuzaki Academy's most dangerous circle — the Student Council. A group that doesn't just govern the school. They own it.
+
+At the top sits Toru Ryuzaki, heir to everything, cold as the marble floors of his ancestral estate. Beside him, Nathan Dantes — charming, calculated, and hiding secrets that could burn the institution to the ground.
+
+Mai was supposed to be invisible. A scholarship student playing secretary, keeping her head down and her mouth shut. But Mai Tanaka has never been good at keeping quiet.
+
+She notices things others don't. Asks questions no one else dares. And when she stumbles upon a conspiracy buried beneath Ryuzaki Academy's gilded reputation, she realizes the greatest danger isn't the secrets themselves — it's the people keeping them.
+
+In a world where loyalty is currency and betrayal is survival, Mai must navigate manipulation, desire, and a web of lies that reaches far beyond the school gates.
+
+Fearless. Reckless. Unapologetic. Welcome to Ryuzaki Academy. Watch your back.`
+  },
+  cover: {
+    url: 'https://img.wattpad.com/cover/402735862-256-k205038.jpg',
+    heroBg: ''
+  },
+  prologue: {
+    speaker: '— The Council Room, Ryuzaki Academy',
+    line1: '"Ugly boys like you tend to cheat."',
+    line2: 'The silence that followed wasn\'t empty.',
+    line3: 'It was the kind that fills a room like smoke — slow, deliberate, and impossible to ignore.',
+    line4: '"You\'re the new secretary."',
+    line5: 'It wasn\'t a question.',
+    ctaText: 'The mystery begins here. Five pages in, you\'ll know you can\'t put it down.',
+    btnText: 'Unravel the Mystery on Wattpad'
+  },
+  author: {
+    name: 'PlumaNiMaria',
+    img: 'https://img.wattpad.com/useravatar/PlumaNiMaria.128.559060.jpg',
+    bio: `PlumaNiMaria is a storyteller of shadows and sentiment — a Filipino author who writes the kind of fiction that keeps you awake at 2 AM, heart racing, unable to put your phone down.
+
+Known for her signature blend of dark romance, psychological tension, and morally complex characters, she crafts worlds where nothing is as it seems and no one is entirely innocent.
+
+"RECKLESS: MAI TANAKA" is her most ambitious work — a mystery thriller set in the gilded halls of elite academia, where every smile hides a secret and every secret has a price.`
+  },
+  links: {
+    wattpadStory:   'https://www.wattpad.com/story/402735862-reckless-mai-tanaka',
+    wattpadProfile: 'https://www.wattpad.com/user/PlumaNiMaria',
+    facebook:  'https://facebook.com/PlumaNiMaria',
+    instagram: 'https://instagram.com/PlumaNiMaria',
+    tiktok:    'https://tiktok.com/@PlumaNiMaria'
+  },
+  characters: [
+    { name:'Mai Tanaka',     roleTitle:'Council Secretary',  img:'https://i.pinimg.com/736x/8a/3b/c4/8a3bc4d5e6f7a8b9c0d1e2f3a4b5c6d7.jpg', desc:'Scholarship student turned Council Secretary. Fearless, reckless, unapologetic. She notices everything and questions what no one else dares to ask.' },
+    { name:'Toru Ryuzaki',   roleTitle:'Council President',  img:'https://i.pinimg.com/736x/a1/b2/c3/a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6.jpg', desc:'Heir to the Ryuzaki legacy. Cold, commanding, immovable as the marble corridors of his family estate. He didn\'t choose this throne — but he rules it absolutely.' },
+    { name:'Nathan Dantes',  roleTitle:'Vice President',     img:'https://i.pinimg.com/736x/b2/c3/d4/b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7.jpg', desc:'Charming smile. Calculated eyes. Nathan Dantes is everyone\'s favourite — and that\'s precisely what makes him dangerous.' },
+    { name:'Clio Varga',     roleTitle:'Head of Affairs',    img:'https://i.pinimg.com/736x/c3/d4/e5/c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8.jpg', desc:'Sharp as cut glass, elegant as poison ivy. Clio keeps the Council\'s image pristine and its enemies at bay.' },
+    { name:'Elio Marchetti', roleTitle:'Treasurer',          img:'https://i.pinimg.com/736x/d4/e5/f6/d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9.jpg', desc:'Numbers are his language, silence is his weapon. He knows where the bodies are buried — because he helped count the cost.' },
+    { name:'Sera Inoue',     roleTitle:"Mai's Confidante",   img:'https://i.pinimg.com/736x/e5/f6/a7/e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0.jpg', desc:'The one person at Ryuzaki Academy who tells Mai the truth — or at least, as much of it as she dares.' }
+  ],
+  comments: []
+};
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY)) || DEFAULT_DATA; }
+  catch(e) { return DEFAULT_DATA; }
+}
+function save(data) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch(e) {}
+}
+
+let DATA = load();
+
+/* ─────────────────────────────────────────────
+   RENDER SITE FROM DATA
+───────────────────────────────────────────── */
+function renderSite() {
+  const d = DATA;
+
+  // Hero
+  const titleParts = d.story.title.split('\n');
+  document.getElementById('heroTitle').innerHTML = titleParts.join('<br/>');
+  document.getElementById('heroSubtitle').textContent = d.story.subtitle;
+  document.getElementById('heroAuthor').textContent = d.author.name;
+  document.getElementById('heroCoverImg').src = d.cover.url;
+  document.getElementById('heroCtaBtn').href = d.links.wattpadStory;
+
+  // Hero background override
+  if (d.cover.heroBg) {
+    document.querySelector('.hero__bg').style.backgroundImage = `url(${d.cover.heroBg})`;
+    document.querySelector('.hero__bg').style.backgroundSize = 'cover';
+    document.querySelector('.hero__bg').style.backgroundPosition = 'center';
+    document.querySelector('.hero__bg').style.opacity = '0.2';
+  }
+
+  // Tags
+  const tagEl = document.getElementById('heroTags');
+  tagEl.innerHTML = d.story.tags.split(',').map(t => `<span class="tag">${t.trim()}</span>`).join('');
+  document.getElementById('dossierTags').textContent = d.story.tags.split(',').map(t=>t.trim()).join(' · ');
+
+  // Dossier text
+  const dossierEl = document.getElementById('dossierText');
+  dossierEl.innerHTML = d.story.description.split('\n').filter(p=>p.trim()).map(p=>`<p>${p}</p>`).join('');
+  document.getElementById('dossierCtaBtn').href = d.links.wattpadStory;
+
+  // Nav Wattpad link
+  document.getElementById('navWattpad').href = d.links.wattpadStory;
+
+  // Prologue
+  document.getElementById('prologueSpeaker').textContent = d.prologue.speaker;
+  document.getElementById('prologueLine1').textContent = d.prologue.line1;
+  document.getElementById('prologueLine2').textContent = d.prologue.line2;
+  document.getElementById('prologueLine3').textContent = d.prologue.line3;
+  document.getElementById('prologueLine4').textContent = d.prologue.line4;
+  document.getElementById('prologueLine5').textContent = d.prologue.line5;
+  document.getElementById('prologueCtaText').textContent = d.prologue.ctaText;
+  document.getElementById('prologueBtnText').textContent = d.prologue.btnText;
+  document.getElementById('prologueCtaBtn').href = d.links.wattpadStory;
+
+  // Author
+  document.getElementById('authorImg').src = d.author.img;
+  document.getElementById('authorName').textContent = d.author.name;
+  document.getElementById('authorBio').innerHTML = d.author.bio.split('\n').filter(p=>p.trim()).map(p=>`<p>${p}</p>`).join('');
+  document.getElementById('socialWattpad').href = d.links.wattpadProfile;
+  document.getElementById('socialFacebook').href = d.links.facebook;
+  document.getElementById('socialInstagram').href = d.links.instagram;
+  document.getElementById('socialTiktok').href = d.links.tiktok;
+
+  // Footer
+  document.getElementById('footerWattpadLink').href = d.links.wattpadStory;
+  document.getElementById('footerAuthorLink').href = d.links.wattpadProfile;
+
+  // Characters
+  renderCarousel();
+
+  // Comments
+  renderClues();
+}
+
+/* ─────────────────────────────────────────────
+   CAROUSEL
+───────────────────────────────────────────── */
+let carCurrent = 0, carTimer = null;
+
+function renderCarousel() {
+  const track = document.getElementById('carouselTrack');
+  const dotsEl = document.getElementById('carouselDots');
+  const chars = DATA.characters;
+
+  track.innerHTML = chars.map(c => `
+    <div class="char-card">
+      <img src="${c.img}" alt="${c.name}" class="char-card__img"
+           onerror="this.style.background='#1a0e0a'; this.style.height='380px';" />
+      <div class="char-card__body">
+        <p class="char-card__role">${c.roleTitle}</p>
+        <h3 class="char-card__name">${c.name}</h3>
+        <p class="char-card__desc">${c.desc.split(' ').slice(0,25).join(' ')}${c.desc.split(' ').length>25?'...':''}</p>
+      </div>
+    </div>`).join('');
+
+  dotsEl.innerHTML = chars.map((_, i) =>
+    `<button class="carousel__dot${i===0?' active':''}" data-i="${i}" aria-label="Character ${i+1}"></button>`
+  ).join('');
+
+  dotsEl.querySelectorAll('.carousel__dot').forEach(d => {
+    d.addEventListener('click', () => { clearInterval(carTimer); carGoTo(+d.dataset.i); startAuto(); });
+  });
+
+  carGoTo(0);
+  clearInterval(carTimer);
+  startAuto();
+}
+
+function carGoTo(idx) {
+  const cards = document.querySelectorAll('.char-card');
+  const dots  = document.querySelectorAll('.carousel__dot');
+  if (!cards.length) return;
+
+  const wrap = document.querySelector('.carousel__track-wrap');
+  const vw = wrap.offsetWidth;
+  const cardW = vw > 1100 ? 316 : vw > 700 ? 316 : 276;
+  const visible = vw > 1100 ? 3 : vw > 700 ? 2 : 1;
+  const max = Math.max(0, cards.length - visible);
+
+  carCurrent = Math.max(0, Math.min(idx, max));
+  document.getElementById('carouselTrack').style.transform = `translateX(-${carCurrent * cardW}px)`;
+  dots.forEach((d, i) => d.classList.toggle('active', i === carCurrent));
+}
+
+function startAuto() {
+  carTimer = setInterval(() => {
+    const cards = document.querySelectorAll('.char-card');
+    const wrap = document.querySelector('.carousel__track-wrap');
+    const vw = wrap ? wrap.offsetWidth : 1000;
+    const visible = vw > 1100 ? 3 : vw > 700 ? 2 : 1;
+    const max = Math.max(0, cards.length - visible);
+    carGoTo(carCurrent < max ? carCurrent + 1 : 0);
+  }, 4000);
+}
+
+document.getElementById('prevBtn').addEventListener('click', () => {
+  clearInterval(carTimer);
+  const cards = document.querySelectorAll('.char-card');
+  const wrap = document.querySelector('.carousel__track-wrap');
+  const vw = wrap ? wrap.offsetWidth : 1000;
+  const visible = vw > 1100 ? 3 : vw > 700 ? 2 : 1;
+  const max = Math.max(0, cards.length - visible);
+  carGoTo(carCurrent > 0 ? carCurrent - 1 : max);
+  startAuto();
+});
+document.getElementById('nextBtn').addEventListener('click', () => {
+  clearInterval(carTimer);
+  const cards = document.querySelectorAll('.char-card');
+  const wrap = document.querySelector('.carousel__track-wrap');
+  const vw = wrap ? wrap.offsetWidth : 1000;
+  const visible = vw > 1100 ? 3 : vw > 700 ? 2 : 1;
+  const max = Math.max(0, cards.length - visible);
+  carGoTo(carCurrent < max ? carCurrent + 1 : 0);
+  startAuto();
+});
+
+window.addEventListener('resize', () => carGoTo(carCurrent));
+
+/* ─────────────────────────────────────────────
+   COMMUNITY CLUES
+───────────────────────────────────────────── */
+function renderClues() {
+  const area = document.getElementById('messagesArea');
+  const comments = DATA.comments;
+  document.getElementById('clueCount').textContent = comments.length;
+
+  if (!comments.length) {
+    area.innerHTML = '<div class="clue-entry" style="border-left-color:var(--gold);"><div class="clue-entry__header"><span class="clue-entry__user">Anonymous Informant</span><span class="clue-entry__time">Be the first</span></div><p class="clue-entry__msg">The archives are open. What have you discovered?</p></div>';
+    return;
+  }
+
+  area.innerHTML = [...comments].reverse().map((c, ri) => `
+    <div class="clue-entry">
+      <div class="clue-entry__header">
+        <span class="clue-entry__user">${esc(c.user)}</span>
+        <span class="clue-entry__time">${esc(c.time)}</span>
+      </div>
+      <p class="clue-entry__msg">${esc(c.msg)}</p>
+      ${c.reply ? `<div class="clue-entry__reply"><p class="clue-entry__reply-label">✦ Council Response</p><p class="clue-entry__reply-text">${esc(c.reply)}</p></div>` : ''}
+    </div>`).join('');
+}
+
+function submitClue() {
+  const user = (document.getElementById('clueUser').value.trim() || 'Anonymous Informant');
+  const msg  = document.getElementById('clueMsg').value.trim();
+  if (!msg) return;
+  if (msg.length > 1000) { alert('Keep your clue under 1000 characters.'); return; }
+
+  DATA.comments.push({ user, msg, time: new Date().toLocaleDateString('en-US', {month:'short',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'}), reply:'' });
+  save(DATA);
+
+  document.getElementById('clueUser').value = '';
+  document.getElementById('clueMsg').value  = '';
+  document.getElementById('clueSuccess').style.display = 'block';
+  setTimeout(() => document.getElementById('clueSuccess').style.display = 'none', 3000);
+  renderClues();
+}
+
+/* ─────────────────────────────────────────────
+   ADMIN LOGIN
+───────────────────────────────────────────── */
+document.getElementById('authorPortraitTrigger').addEventListener('click', () => {
+  document.getElementById('loginModal').classList.add('open');
+  setTimeout(() => document.getElementById('adminUser').focus(), 100);
+});
+
+function closeLoginModal() {
+  document.getElementById('loginModal').classList.remove('open');
+  document.getElementById('loginError').style.display = 'none';
+  document.getElementById('adminUser').value = '';
+  document.getElementById('adminPass').value = '';
+}
+
+function attemptLogin() {
+  const u = document.getElementById('adminUser').value.trim();
+  const p = document.getElementById('adminPass').value;
+  if (u === DATA.auth.user && p === DATA.auth.pass) {
+    closeLoginModal();
+    openAdmin();
+  } else {
+    document.getElementById('loginError').style.display = 'block';
+    document.getElementById('adminPass').value = '';
+  }
+}
+
+// Close modal clicking overlay
+document.getElementById('loginModal').addEventListener('click', function(e) {
+  if (e.target === this) closeLoginModal();
+});
+
+/* ─────────────────────────────────────────────
+   ADMIN DASHBOARD
+───────────────────────────────────────────── */
+function openAdmin() {
+  document.getElementById('adminPanel').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  populateAdminForms();
+}
+
+function closeAdmin() {
+  document.getElementById('adminPanel').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.admin-tab').forEach((t,i) => {
+    const tabs = ['story','cover','prologue','characters','author','links','comments','settings'];
+    t.classList.toggle('active', tabs[i] === name);
+  });
+  document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+  document.getElementById(`tab-${name}`).classList.add('active');
+  if (name === 'comments') renderCommentAdmin();
+}
+
+function populateAdminForms() {
+  const d = DATA;
+  // Story
+  document.getElementById('aStoryTitle').value    = d.story.title;
+  document.getElementById('aStorySubtitle').value = d.story.subtitle;
+  document.getElementById('aStoryTags').value     = d.story.tags;
+  document.getElementById('aStoryDesc').value     = d.story.description;
+  // Cover
+  document.getElementById('aCoverUrl').value    = d.cover.url;
+  document.getElementById('aHeroBgUrl').value   = d.cover.heroBg;
+  previewCover(d.cover.url);
+  // Prologue
+  document.getElementById('aPrologueSpeaker').value  = d.prologue.speaker;
+  document.getElementById('aPrologueLine1').value    = d.prologue.line1;
+  document.getElementById('aPrologueLine2').value    = d.prologue.line2;
+  document.getElementById('aPrologueLine3').value    = d.prologue.line3;
+  document.getElementById('aPrologueLine4').value    = d.prologue.line4;
+  document.getElementById('aPrologueLine5').value    = d.prologue.line5;
+  document.getElementById('aPrologueCtaText').value  = d.prologue.ctaText;
+  document.getElementById('aPrologueBtnText').value  = d.prologue.btnText;
+  // Author
+  document.getElementById('aAuthorName').value = d.author.name;
+  document.getElementById('aAuthorImg').value  = d.author.img;
+  document.getElementById('aAuthorBio').value  = d.author.bio;
+  previewAuthorImg(d.author.img);
+  // Links
+  document.getElementById('aLinkWattpadStory').value   = d.links.wattpadStory;
+  document.getElementById('aLinkWattpadProfile').value = d.links.wattpadProfile;
+  document.getElementById('aLinkFacebook').value   = d.links.facebook;
+  document.getElementById('aLinkInstagram').value  = d.links.instagram;
+  document.getElementById('aLinkTiktok').value     = d.links.tiktok;
+  // Characters
+  renderCharAdmin();
+}
+
+function showSuccess(id) {
+  const el = document.getElementById(id);
+  el.style.display = 'block';
+  setTimeout(() => el.style.display = 'none', 3000);
+}
+
+function saveStory() {
+  DATA.story.title       = document.getElementById('aStoryTitle').value;
+  DATA.story.subtitle    = document.getElementById('aStorySubtitle').value;
+  DATA.story.tags        = document.getElementById('aStoryTags').value;
+  DATA.story.description = document.getElementById('aStoryDesc').value;
+  save(DATA); renderSite(); showSuccess('storySaveMsg');
+}
+
+function saveCover() {
+  DATA.cover.url   = document.getElementById('aCoverUrl').value;
+  DATA.cover.heroBg = document.getElementById('aHeroBgUrl').value;
+  save(DATA); renderSite(); showSuccess('coverSaveMsg');
+}
+
+function savePrologue() {
+  DATA.prologue.speaker = document.getElementById('aPrologueSpeaker').value;
+  DATA.prologue.line1   = document.getElementById('aPrologueLine1').value;
+  DATA.prologue.line2   = document.getElementById('aPrologueLine2').value;
+  DATA.prologue.line3   = document.getElementById('aPrologueLine3').value;
+  DATA.prologue.line4   = document.getElementById('aPrologueLine4').value;
+  DATA.prologue.line5   = document.getElementById('aPrologueLine5').value;
+  DATA.prologue.ctaText = document.getElementById('aPrologueCtaText').value;
+  DATA.prologue.btnText = document.getElementById('aPrologueBtnText').value;
+  save(DATA); renderSite(); showSuccess('prologueSaveMsg');
+}
+
+function saveAuthor() {
+  DATA.author.name = document.getElementById('aAuthorName').value;
+  DATA.author.img  = document.getElementById('aAuthorImg').value;
+  DATA.author.bio  = document.getElementById('aAuthorBio').value;
+  save(DATA); renderSite(); showSuccess('authorSaveMsg');
+}
+
+function saveLinks() {
+  DATA.links.wattpadStory   = document.getElementById('aLinkWattpadStory').value;
+  DATA.links.wattpadProfile = document.getElementById('aLinkWattpadProfile').value;
+  DATA.links.facebook   = document.getElementById('aLinkFacebook').value;
+  DATA.links.instagram  = document.getElementById('aLinkInstagram').value;
+  DATA.links.tiktok     = document.getElementById('aLinkTiktok').value;
+  save(DATA); renderSite(); showSuccess('linksSaveMsg');
+}
+
+function saveSettings() {
+  const np = document.getElementById('aNewPass').value;
+  const cp = document.getElementById('aConfPass').value;
+  const nu = document.getElementById('aNewUser').value.trim();
+  if (np || cp) {
+    if (np !== cp) { document.getElementById('passError').style.display='block'; return; }
+    document.getElementById('passError').style.display = 'none';
+    if (np) DATA.auth.pass = np;
+  }
+  if (nu) DATA.auth.user = nu;
+  save(DATA); showSuccess('settingsSaveMsg');
+  document.getElementById('aNewPass').value = '';
+  document.getElementById('aConfPass').value = '';
+  document.getElementById('aNewUser').value = '';
+}
+
+function clearAllComments() {
+  if (confirm('Redact all clues from the archives? This cannot be undone.')) {
+    DATA.comments = []; save(DATA); renderClues();
+  }
+}
+
+// Image previews
+function previewCover(url) {
+  const p = document.getElementById('coverPreview');
+  if (url) { p.src = url; p.style.display = 'block'; } else p.style.display = 'none';
+}
+function previewAuthorImg(url) {
+  const p = document.getElementById('authorImgPreview');
+  if (url) { p.src = url; p.style.display = 'block'; } else p.style.display = 'none';
+}
+function previewCharImg(url) {
+  const p = document.getElementById('charImgPreview');
+  if (url) { p.src = url; p.style.display = 'block'; } else p.style.display = 'none';
+}
+
+// Character admin
+function renderCharAdmin() {
+  const list = document.getElementById('charAdminList');
+  list.innerHTML = DATA.characters.map((c, i) => `
+    <div class="char-admin-item">
+      <div>
+        <div class="char-admin-item__name">${esc(c.name)}</div>
+        <div class="char-admin-item__role">${esc(c.roleTitle)}</div>
+      </div>
+      <div class="char-admin-actions">
+        <button class="char-edit-btn" onclick="editChar(${i})">Edit</button>
+        <button class="char-edit-btn" onclick="deleteChar(${i})" style="color:var(--burgundy-lt);border-color:rgba(107,26,26,.4);">Delete</button>
+      </div>
+    </div>`).join('');
+}
+
+function editChar(i) {
+  const c = DATA.characters[i];
+  document.getElementById('editingCharIdx').value = i;
+  document.getElementById('cName').value     = c.name;
+  document.getElementById('cRoleTitle').value= c.roleTitle;
+  document.getElementById('cImg').value      = c.img;
+  document.getElementById('cDesc').value     = c.desc;
+  previewCharImg(c.img);
+  document.getElementById('charFormTitle').textContent = `Editing: ${c.name}`;
+  document.getElementById('cancelCharBtn').style.display = 'inline-block';
+  document.getElementById('cName').scrollIntoView({ behavior:'smooth', block:'center' });
+}
+
+function cancelCharEdit() {
+  document.getElementById('editingCharIdx').value = -1;
+  document.getElementById('cName').value = document.getElementById('cRoleTitle').value =
+  document.getElementById('cImg').value  = document.getElementById('cDesc').value = '';
+  document.getElementById('charImgPreview').style.display = 'none';
+  document.getElementById('charFormTitle').textContent = 'Add New Character';
+  document.getElementById('cancelCharBtn').style.display = 'none';
+}
+
+function saveChar() {
+  const idx  = parseInt(document.getElementById('editingCharIdx').value);
+  const char = {
+    name:      document.getElementById('cName').value.trim(),
+    roleTitle: document.getElementById('cRoleTitle').value.trim(),
+    img:       document.getElementById('cImg').value.trim(),
+    desc:      document.getElementById('cDesc').value.trim()
+  };
+  if (!char.name) return;
+  if (idx >= 0) { DATA.characters[idx] = char; }
+  else { DATA.characters.push(char); }
+  save(DATA); renderSite(); renderCharAdmin(); cancelCharEdit();
+  showSuccess('charSaveMsg');
+}
+
+function deleteChar(i) {
+  if (confirm(`Remove ${DATA.characters[i].name} from the council?`)) {
+    DATA.characters.splice(i, 1); save(DATA); renderSite(); renderCharAdmin();
+  }
+}
+
+// Comment moderation
+function renderCommentAdmin() {
+  const el = document.getElementById('commentAdminList');
+  if (!DATA.comments.length) {
+    el.innerHTML = '<p style="font-family:var(--serif-italic);font-style:italic;color:var(--smoke);padding:1rem;">No clues in the archives yet.</p>';
+    return;
+  }
+  el.innerHTML = [...DATA.comments].map((c, ri) => {
+    const i = DATA.comments.length - 1 - ri; // actual index
+    return `
+    <div class="comment-admin-item">
+      <div class="comment-admin-header">
+        <span class="comment-admin-user">${esc(c.user)}</span>
+        <span class="comment-admin-time">${esc(c.time)}</span>
+      </div>
+      <p class="comment-admin-msg">${esc(c.msg)}</p>
+      <input type="text" class="comment-admin-reply-field" id="replyField${i}"
+             value="${esc(c.reply || '')}" placeholder="Council reply (optional)..." />
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+        <button class="char-edit-btn" onclick="saveReply(${i})">Save Reply</button>
+        <button class="char-edit-btn" onclick="deleteComment(${i})" style="color:var(--burgundy-lt);border-color:rgba(107,26,26,.4);">Delete</button>
+      </div>
+    </div>`; }).join('');
+}
+
+function saveReply(i) {
+  DATA.comments[i].reply = document.getElementById(`replyField${i}`).value;
+  save(DATA); renderClues(); renderCommentAdmin();
+}
+
+function deleteComment(i) {
+  DATA.comments.splice(i, 1); save(DATA); renderClues(); renderCommentAdmin();
+}
+
+/* ─────────────────────────────────────────────
+   NAVIGATION
+───────────────────────────────────────────── */
+const hamburger = document.getElementById('hamburger');
+const navLinks  = document.getElementById('navLinks');
+hamburger.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+  hamburger.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+});
+function closeNav() {
+  navLinks.classList.remove('open');
+  hamburger.textContent = '☰';
+}
+
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Smooth scroll with nav offset
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    const t = document.querySelector(this.getAttribute('href'));
+    if (t) { e.preventDefault(); closeNav(); window.scrollTo({ top: t.offsetTop - 72, behavior:'smooth' }); }
+  });
+});
+
+/* ─────────────────────────────────────────────
+   SCROLL REVEAL
+───────────────────────────────────────────── */
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+/* ─────────────────────────────────────────────
+   UTILS
+───────────────────────────────────────────── */
+function esc(str) {
+  return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ─────────────────────────────────────────────
+   INIT
+───────────────────────────────────────────── */
+renderSite();
+</script>
+</body>
+</html>
